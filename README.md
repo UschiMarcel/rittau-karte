@@ -6,7 +6,8 @@ Dein Handy tut dabei so, als wäre es ein NFC-Tag (NFC Forum Type 4, Host Card E
 
 | Modus | Android empfängt | iPhone empfängt |
 |---|---|---|
-| **Kontakt** (vCard) | „Kontakt speichern“ | nichts Sichtbares |
+| **Kontakt (Android)** (vCard) | „Kontakt speichern“ | nichts Sichtbares |
+| **Kontakt (Website)** | öffnet die Kontaktseite, dort „Kontakt speichern“ | öffnet die Kontaktseite, dort „Kontakt speichern“ (ab iPhone XS) |
 | **Link** | öffnet die Website | öffnet die Website (ab iPhone XS) |
 
 ## Download
@@ -34,3 +35,7 @@ Android Studio → Ordner öffnen → Run. Oder `gradle assembleRelease` (Gradle
 - App öffnen, Bildschirm an und entsperrt lassen.
 - Handys Rücken an Rücken halten, 1–2 Sekunden.
 - Unter **03/ Deine Daten** Name, E-Mail, Telefon usw. eintragen.
+
+## Kontaktseite
+
+„Kontakt (Website)“ schickt den Link https://uschimarcel.github.io/Portfolio/k/92clhlng/ (Konstante `CONTACT_PAGE` in `Card.java`). Die Seite liegt im Portfolio-Repo unter `k/92clhlng/`, ist nirgends verlinkt und für Suchmaschinen gesperrt. Sie ist statisch: Ändern sich deine Daten, auch dort `index.html` und `marcel-rittau.vcf` anpassen.

@@ -14,6 +14,10 @@ public final class Card {
     public static final String MODE_LINK = "link";
     public static final String MODE_INSTAGRAM = "instagram";
     public static final String MODE_CV = "cv";
+    /** Schickt den Link zur versteckten Kontaktseite – damit auch iPhones dich speichern können. */
+    public static final String MODE_CONTACT_WEB = "contactweb";
+    /** Versteckte Kontaktseite im Portfolio (nirgends verlinkt, nicht bei Google). */
+    public static final String CONTACT_PAGE = "https://uschimarcel.github.io/Portfolio/k/92clhlng/";
     public static final String DEFAULT_LINKEDIN = "https://www.linkedin.com/in/marcel-rittau-4a46b4281/";
     /** Wird hochgezählt, wenn neue Standardwerte auch bei bestehenden Installationen ankommen sollen. */
     private static final int DEFAULTS_VERSION = 4;
@@ -186,7 +190,9 @@ public final class Card {
     /** Die komplette NDEF-Nachricht, die das andere Handy liest. */
     public byte[] ndefMessage() {
         NdefRecord record;
-        if (MODE_LINK.equals(mode) && hasLink()) {
+        if (MODE_CONTACT_WEB.equals(mode)) {
+            record = NdefRecord.createUri(CONTACT_PAGE);
+        } else if (MODE_LINK.equals(mode) && hasLink()) {
             record = NdefRecord.createUri(linkUrl());
         } else if (MODE_CV.equals(mode) && hasCv()) {
             record = NdefRecord.createUri(cvUrl());

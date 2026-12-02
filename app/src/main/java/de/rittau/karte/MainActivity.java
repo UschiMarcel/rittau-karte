@@ -41,7 +41,7 @@ public class MainActivity extends Activity implements CardService.Listener {
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private TextView diag;
-    private TextView name, statement, status, chip, hint, nfcSettings, modeContact, modeLink, modeInstagram, modeCv, editToggle;
+    private TextView name, statement, status, chip, hint, nfcSettings, modeContact, modeContactWeb, modeLink, modeInstagram, modeCv, editToggle;
     private LinearLayout meta, editBox;
     private ImageView shape;
     private ScrollView scroll;
@@ -72,6 +72,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         shape = findViewById(R.id.shape);
         nfcSettings = findViewById(R.id.nfcSettings);
         modeContact = findViewById(R.id.modeContact);
+        modeContactWeb = findViewById(R.id.modeContactWeb);
         modeLink = findViewById(R.id.modeLink);
         modeInstagram = findViewById(R.id.modeInstagram);
         modeCv = findViewById(R.id.modeCv);
@@ -92,6 +93,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         setupLogo();
 
         modeContact.setOnClickListener(v -> setMode(Card.MODE_CONTACT));
+        modeContactWeb.setOnClickListener(v -> setMode(Card.MODE_CONTACT_WEB));
         modeLink.setOnClickListener(v -> setMode(Card.MODE_LINK));
         modeInstagram.setOnClickListener(v -> setMode(Card.MODE_INSTAGRAM));
         modeCv.setOnClickListener(v -> setMode(Card.MODE_CV));
@@ -268,12 +270,16 @@ public class MainActivity extends Activity implements CardService.Listener {
         boolean link = Card.MODE_LINK.equals(card.mode);
         boolean insta = Card.MODE_INSTAGRAM.equals(card.mode);
         boolean cv = Card.MODE_CV.equals(card.mode);
-        modeContact.setSelected(!link && !insta && !cv);
+        boolean contactWeb = Card.MODE_CONTACT_WEB.equals(card.mode);
+        modeContact.setSelected(!link && !insta && !cv && !contactWeb);
+        modeContactWeb.setSelected(contactWeb);
         modeLink.setSelected(link);
         modeInstagram.setSelected(insta);
         modeCv.setSelected(cv);
         findViewById(R.id.shareCv).setVisibility(card.hasCv() ? View.VISIBLE : View.GONE);
-        if (cv && !card.hasCv()) {
+        if (contactWeb) {
+            hint.setText("Das andere Handy öffnet deine Kontaktseite. Dort sieht man deine Karte und kann dich mit einem Tipp speichern. Klappt mit iPhone (ab XS) und Android, braucht aber Internet auf dem anderen Handy.");
+        } else if (cv && !card.hasCv()) {
             hint.setText("Es ist noch kein Lebenslauf-Link eingetragen. Bis dahin geht dein Kontakt raus – trag ihn unten unter „Deine Daten“ ein.");
         } else if (cv) {
             hint.setText("Das andere Handy öffnet deinen Lebenslauf als PDF – den von deinem Portfolio, ohne persönliche Angaben. Klappt mit iPhone (ab XS) und Android.");
@@ -290,7 +296,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         } else {
             hint.setText("Android-Handys bieten direkt an, dich als Kontakt zu speichern"
                     + (card.hasLinkedin() ? " – inklusive LinkedIn-Profil" : "") + ". "
-                    + "iPhones zeigen eine Kontaktkarte per NFC nicht von selbst an – nimm dafür „Website“ oder „Instagram“.");
+                    + "iPhones zeigen eine Kontaktkarte per NFC nicht von selbst an – nimm dafür „Kontakt (Website)“.");
         }
     }
 
