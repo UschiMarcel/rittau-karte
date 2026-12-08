@@ -16,8 +16,8 @@ public final class Card {
     public static final String MODE_CV = "cv";
     /** Schickt den Link zur versteckten Kontaktseite – damit auch iPhones dich speichern können. */
     public static final String MODE_CONTACT_WEB = "contactweb";
-    /** Versteckte Kontaktseite im Portfolio (nirgends verlinkt, nicht bei Google). */
-    public static final String CONTACT_PAGE = "https://uschimarcel.github.io/Portfolio/k/92clhlng/";
+    /** Standard für die versteckte Kontaktseite im Portfolio (nirgends verlinkt, nicht bei Google). */
+    public static final String DEFAULT_CONTACT_PAGE = "https://uschimarcel.github.io/Portfolio/k/92clhlng/";
     public static final String DEFAULT_LINKEDIN = "https://www.linkedin.com/in/marcel-rittau-4a46b4281/";
     /** Wird hochgezählt, wenn neue Standardwerte auch bei bestehenden Installationen ankommen sollen. */
     private static final int DEFAULTS_VERSION = 4;
@@ -40,6 +40,7 @@ public final class Card {
     public String instagram;
     public String linkedin;
     public String cv;
+    public String contactPage;
     public String mode;
 
     public static Card load(Context c) {
@@ -62,6 +63,7 @@ public final class Card {
         k.linkedin = p.getString("linkedin", DEFAULT_LINKEDIN);
         if (p.getInt("defaults", 1) < 2 && k.linkedin.trim().isEmpty()) k.linkedin = DEFAULT_LINKEDIN;
         k.cv = p.getString("cv", DEFAULT_CV);
+        k.contactPage = p.getString("contactPage", DEFAULT_CONTACT_PAGE);
         k.mode = p.getString("mode", MODE_CONTACT);
         return k;
     }
@@ -79,6 +81,7 @@ public final class Card {
                 .putString("instagram", instagram)
                 .putString("linkedin", linkedin)
                 .putString("cv", cv)
+                .putString("contactPage", contactPage)
                 .putString("mode", mode)
                 .putInt("defaults", DEFAULTS_VERSION)
                 .apply();
@@ -155,6 +158,51 @@ public final class Card {
                 .replaceFirst("/$", "");
     }
 
+    // ---------- Kontaktseite ----------
+
+    public boolean hasContactPage() {
+        return contactPage != null && !contactPage.trim().isEmpty();
+    }
+
+    private static String enc(String s) {
+        try {
+            return java.net.URLEncoder.encode(s, "UTF-8").replace("+", "%20");
+        } catch (java.io.UnsupportedEncodingException e) {
+            return "";
+        }
+    }
+
+    private static void param(StringBuilder b, String key, String value) {
+        if (value == null || value.trim().isEmpty()) return;
+        if (b.length() > 0) b.append('&');
+        b.append(key).append('=').append(enc(value.trim()));
+    }
+
+    /**
+     * Link zur Kontaktseite mit allen Daten hinten dran (nach dem #).
+     * Was nach dem # steht, schickt der Browser nicht an den Server – die Seite liest es nur auf dem Handy.
+     * So zeigt die Seite immer, was in der App eingetragen ist, ohne dass die Website angepasst werden muss.
+     */
+    public String contactPageUrl() {
+        String base = contactPage.trim();
+        if (!base.matches("(?i)^[a-z][a-z0-9+.-]*:.*")) base = "https://" + base;
+        int hash = base.indexOf('#');
+        if (hash >= 0) base = base.substring(0, hash);
+        StringBuilder b = new StringBuilder();
+        param(b, "n", name);
+        param(b, "r", role);
+        param(b, "c", company);
+        param(b, "u", unit);
+        param(b, "e", email);
+        param(b, "t", phone);
+        param(b, "o", city);
+        if (hasLink()) param(b, "w", linkUrl());
+        if (hasLinkedin()) param(b, "l", linkedinUrl());
+        if (hasInstagram()) param(b, "i", instagramHandle());
+        if (hasCv()) param(b, "v", cvUrl());
+        return b.length() == 0 ? base : base + "#" + b;
+    }
+
     private static String esc(String s) {
         return s.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;").replace("\n", "\\n");
     }
@@ -190,8 +238,8 @@ public final class Card {
     /** Die komplette NDEF-Nachricht, die das andere Handy liest. */
     public byte[] ndefMessage() {
         NdefRecord record;
-        if (MODE_CONTACT_WEB.equals(mode)) {
-            record = NdefRecord.createUri(CONTACT_PAGE);
+        if (MODE_CONTACT_WEB.equals(mode) && hasContactPage()) {
+            record = NdefRecord.createUri(contactPageUrl());
         } else if (MODE_LINK.equals(mode) && hasLink()) {
             record = NdefRecord.createUri(linkUrl());
         } else if (MODE_CV.equals(mode) && hasCv()) {

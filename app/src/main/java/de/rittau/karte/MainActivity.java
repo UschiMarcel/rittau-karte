@@ -45,7 +45,7 @@ public class MainActivity extends Activity implements CardService.Listener {
     private LinearLayout meta, editBox;
     private ImageView shape;
     private ScrollView scroll;
-    private EditText fName, fRole, fCompany, fUnit, fEmail, fPhone, fWeb, fCity, fInstagram, fLinkedin, fCv;
+    private EditText fName, fRole, fCompany, fUnit, fEmail, fPhone, fWeb, fCity, fInstagram, fLinkedin, fCv, fContactPage;
     private ObjectAnimator breathing;
 
     private final Runnable backToReady = this::updateNfcState;
@@ -89,6 +89,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         fInstagram = findViewById(R.id.fInstagram);
         fLinkedin = findViewById(R.id.fLinkedin);
         fCv = findViewById(R.id.fCv);
+        fContactPage = findViewById(R.id.fContactPage);
 
         setupLogo();
 
@@ -277,8 +278,10 @@ public class MainActivity extends Activity implements CardService.Listener {
         modeInstagram.setSelected(insta);
         modeCv.setSelected(cv);
         findViewById(R.id.shareCv).setVisibility(card.hasCv() ? View.VISIBLE : View.GONE);
-        if (contactWeb) {
-            hint.setText("Das andere Handy öffnet deine Kontaktseite. Dort sieht man deine Karte und kann dich mit einem Tipp speichern. Klappt mit iPhone (ab XS) und Android, braucht aber Internet auf dem anderen Handy.");
+        if (contactWeb && !card.hasContactPage()) {
+            hint.setText("Es ist noch keine Kontaktseite eingetragen. Bis dahin geht dein Kontakt als vCard raus – trag sie unten unter „Deine Daten“ ein.");
+        } else if (contactWeb) {
+            hint.setText("Das andere Handy öffnet deine Kontaktseite mit allem, was unter „Deine Daten“ steht, und kann dich dort mit einem Tipp speichern. Klappt mit iPhone (ab XS) und Android, braucht aber Internet auf dem anderen Handy.");
         } else if (cv && !card.hasCv()) {
             hint.setText("Es ist noch kein Lebenslauf-Link eingetragen. Bis dahin geht dein Kontakt raus – trag ihn unten unter „Deine Daten“ ein.");
         } else if (cv) {
@@ -422,6 +425,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         fInstagram.setText(card.instagram);
         fLinkedin.setText(card.linkedin);
         fCv.setText(card.cv);
+        fContactPage.setText(card.contactPage);
         editToggle.setVisibility(View.GONE);
         editBox.setVisibility(View.VISIBLE);
         scroll.post(() -> scroll.smoothScrollTo(0, editBox.getTop()));
@@ -457,6 +461,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         card.instagram = fInstagram.getText().toString().trim();
         card.linkedin = fLinkedin.getText().toString().trim();
         card.cv = fCv.getText().toString().trim();
+        card.contactPage = fContactPage.getText().toString().trim();
         card.save(this);
         closeEditor();
         bindCard();

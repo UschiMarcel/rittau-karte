@@ -38,4 +38,4 @@ Android Studio → Ordner öffnen → Run. Oder `gradle assembleRelease` (Gradle
 
 ## Kontaktseite
 
-„Kontakt (Website)“ schickt den Link https://uschimarcel.github.io/Portfolio/k/92clhlng/ (Konstante `CONTACT_PAGE` in `Card.java`). Die Seite liegt im Portfolio-Repo unter `k/92clhlng/`, ist nirgends verlinkt und für Suchmaschinen gesperrt. Sie ist statisch: Ändern sich deine Daten, auch dort `index.html` und `marcel-rittau.vcf` anpassen.
+„Kontakt (Website)“ schickt den Link zur Kontaktseite (Feld „Kontaktseite“ unter „Deine Daten“, Standard https://uschimarcel.github.io/Portfolio/k/92clhlng/). Alle Daten aus „Deine Daten“ hängen hinter einem `#` am Link. Die Seite liest sie von dort, zeigt die Karte und baut die Kontaktdatei selbst. Ändern sich deine Daten, reicht es, sie in der App zu ändern – die Website muss nicht angepasst werden. Was hinter dem `#` steht, geht nicht an den Server.

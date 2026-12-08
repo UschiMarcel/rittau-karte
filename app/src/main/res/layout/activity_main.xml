@@ -321,6 +321,12 @@
                 style="@style/Field"
                 android:inputType="textCapWords" />
 
+            <TextView style="@style/FieldLabel" android:text="Kontaktseite (für „Kontakt (Website)“)" />
+            <EditText
+                android:id="@+id/fContactPage"
+                style="@style/Field"
+                android:inputType="textUri" />
+
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
