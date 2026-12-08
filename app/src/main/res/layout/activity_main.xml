@@ -221,6 +221,13 @@
             android:textSize="15sp" />
 
         <TextView
+            android:id="@+id/previewContactPage"
+            style="@style/Pill"
+            android:layout_marginTop="12dp"
+            android:text="Vorschau ansehen  →"
+            android:visibility="gone" />
+
+        <TextView
             style="@style/FieldLabel"
             android:layout_marginTop="32dp"
             android:text="Ohne NFC" />

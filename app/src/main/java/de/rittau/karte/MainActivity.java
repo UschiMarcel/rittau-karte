@@ -99,6 +99,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         modeInstagram.setOnClickListener(v -> setMode(Card.MODE_INSTAGRAM));
         modeCv.setOnClickListener(v -> setMode(Card.MODE_CV));
         findViewById(R.id.shareCv).setOnClickListener(v -> shareCv());
+        findViewById(R.id.previewContactPage).setOnClickListener(v -> previewContactPage());
         nfcSettings.setOnClickListener(v -> openNfcSettings());
         editToggle.setOnClickListener(v -> openEditor());
         findViewById(R.id.cancel).setOnClickListener(v -> closeEditor());
@@ -278,6 +279,8 @@ public class MainActivity extends Activity implements CardService.Listener {
         modeInstagram.setSelected(insta);
         modeCv.setSelected(cv);
         findViewById(R.id.shareCv).setVisibility(card.hasCv() ? View.VISIBLE : View.GONE);
+        findViewById(R.id.previewContactPage).setVisibility(
+                contactWeb && card.hasContactPage() ? View.VISIBLE : View.GONE);
         if (contactWeb && !card.hasContactPage()) {
             hint.setText("Es ist noch keine Kontaktseite eingetragen. Bis dahin geht dein Kontakt als vCard raus – trag sie unten unter „Deine Daten“ ein.");
         } else if (contactWeb) {
@@ -300,6 +303,16 @@ public class MainActivity extends Activity implements CardService.Listener {
             hint.setText("Android-Handys bieten direkt an, dich als Kontakt zu speichern"
                     + (card.hasLinkedin() ? " – inklusive LinkedIn-Profil" : "") + ". "
                     + "iPhones zeigen eine Kontaktkarte per NFC nicht von selbst an – nimm dafür „Kontakt (Website)“.");
+        }
+    }
+
+    /** Öffnet die Kontaktseite so, wie das andere Handy sie beim Scan sieht – mit deinen aktuellen Daten. */
+    private void previewContactPage() {
+        if (!card.hasContactPage()) return;
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(card.contactPageUrl())));
+        } catch (ActivityNotFoundException e) {
+            showStatus("Es ist kein Browser installiert, der die Seite öffnen kann.", "HINWEIS");
         }
     }
 
