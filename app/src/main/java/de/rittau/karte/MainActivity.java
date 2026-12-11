@@ -209,12 +209,12 @@ public class MainActivity extends Activity implements CardService.Listener {
         }
         if (card.hasCv()) {
             any |= addRow("Lebenslauf", "PDF ansehen",
-                    new Intent(Intent.ACTION_VIEW, Uri.parse(card.cvUrl())));
+                    () -> new Intent(Intent.ACTION_VIEW, Uri.parse(card.cvUrl())));
         }
         if (!card.company.trim().isEmpty()) {
-            any |= addRow("Firma", join(" – ", card.company.trim(), card.unit.trim()), null);
+            any |= addRow("Firma", join(" – ", card.company.trim(), card.unit.trim()), (Intent) null);
         }
-        if (!any) addRow("Kontakt", "Noch keine Daten – unten eintragen.", null);
+        if (!any) addRow("Kontakt", "Noch keine Daten – unten eintragen.", (Intent) null);
         meta.removeViewAt(meta.getChildCount() - 1); // letzte Haarlinie
         meta.addView(line(R.color.ink));
 
@@ -222,6 +222,11 @@ public class MainActivity extends Activity implements CardService.Listener {
     }
 
     private boolean addRow(String key, String value, Intent action) {
+        return addRow(key, value, action == null ? null : () -> action);
+    }
+
+    /** Wie oben, aber der Link wird erst beim Antippen gebaut (z. B. Lebenslauf mit frischem ?v=). */
+    private boolean addRow(String key, String value, java.util.function.Supplier<Intent> action) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -245,7 +250,7 @@ public class MainActivity extends Activity implements CardService.Listener {
             row.setBackgroundResource(R.drawable.row_bg);
             row.setOnClickListener(x -> {
                 try {
-                    startActivity(action);
+                    startActivity(action.get());
                 } catch (ActivityNotFoundException e) {
                     showStatus("Dafür ist keine App installiert.", "HINWEIS");
                 }
