@@ -384,6 +384,7 @@ public class MainActivity extends Activity implements CardService.Listener {
     public void onSent() {
         showStatus("Gesendet. Auf dem anderen Handy ist jetzt deine Karte.", "GESENDET");
         shape.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+        Quak.play();
         CardService.lastEvent = "Karte komplett gelesen.";
         CardService.lastEventAt = System.currentTimeMillis();
         showDiag();
