@@ -207,6 +207,17 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/modeSkincare"
+            style="@style/Toggle"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/toggle_usc_bg"
+            android:drawableStart="@drawable/ic_usc"
+            android:drawablePadding="10dp"
+            android:paddingLeft="14dp"
+            android:paddingRight="18dp"
+            android:text="Uschis Skincare" />
+
+        <TextView
             android:id="@+id/hint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -327,6 +338,12 @@
                 android:id="@+id/fCity"
                 style="@style/Field"
                 android:inputType="textCapWords" />
+
+            <TextView style="@style/FieldLabel" android:text="Uschis Skincare (Link)" />
+            <EditText
+                android:id="@+id/fSkincare"
+                style="@style/Field"
+                android:inputType="textUri" />
 
             <TextView style="@style/FieldLabel" android:text="Kontaktseite (für „Kontakt (Website)“)" />
             <EditText

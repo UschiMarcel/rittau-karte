@@ -16,6 +16,8 @@ public final class Card {
     public static final String MODE_CV = "cv";
     /** Schickt den Link zur versteckten Kontaktseite – damit auch iPhones dich speichern können. */
     public static final String MODE_CONTACT_WEB = "contactweb";
+    public static final String MODE_SKINCARE = "skincare";
+    public static final String DEFAULT_SKINCARE = "https://uschimarcel.github.io/UschisSkincare/";
     /** Standard für die versteckte Kontaktseite im Portfolio (nirgends verlinkt, nicht bei Google). */
     public static final String DEFAULT_CONTACT_PAGE = "https://uschimarcel.github.io/Portfolio/k/92clhlng/";
     public static final String DEFAULT_LINKEDIN = "https://www.linkedin.com/in/marcel-rittau-4a46b4281/";
@@ -41,6 +43,7 @@ public final class Card {
     public String linkedin;
     public String cv;
     public String contactPage;
+    public String skincare;
     public String mode;
 
     public static Card load(Context c) {
@@ -64,6 +67,7 @@ public final class Card {
         if (p.getInt("defaults", 1) < 2 && k.linkedin.trim().isEmpty()) k.linkedin = DEFAULT_LINKEDIN;
         k.cv = p.getString("cv", DEFAULT_CV);
         k.contactPage = p.getString("contactPage", DEFAULT_CONTACT_PAGE);
+        k.skincare = p.getString("skincare", DEFAULT_SKINCARE);
         k.mode = p.getString("mode", MODE_CONTACT);
         return k;
     }
@@ -82,6 +86,7 @@ public final class Card {
                 .putString("linkedin", linkedin)
                 .putString("cv", cv)
                 .putString("contactPage", contactPage)
+                .putString("skincare", skincare)
                 .putString("mode", mode)
                 .putInt("defaults", DEFAULTS_VERSION)
                 .apply();
@@ -156,6 +161,18 @@ public final class Card {
     public String linkedinLabel() {
         return linkedinUrl().replaceFirst("(?i)^https?://", "").replaceFirst("(?i)^www\\.", "")
                 .replaceFirst("/$", "");
+    }
+
+    // ---------- Uschis Skincare ----------
+
+    public boolean hasSkincare() {
+        return skincare != null && !skincare.trim().isEmpty();
+    }
+
+    public String skincareUrl() {
+        String u = skincare.trim();
+        if (!u.matches("(?i)^[a-z][a-z0-9+.-]*:.*")) u = "https://" + u;
+        return u;
     }
 
     // ---------- Kontaktseite ----------
@@ -240,6 +257,8 @@ public final class Card {
         NdefRecord record;
         if (MODE_CONTACT_WEB.equals(mode) && hasContactPage()) {
             record = NdefRecord.createUri(contactPageUrl());
+        } else if (MODE_SKINCARE.equals(mode) && hasSkincare()) {
+            record = NdefRecord.createUri(skincareUrl());
         } else if (MODE_LINK.equals(mode) && hasLink()) {
             record = NdefRecord.createUri(linkUrl());
         } else if (MODE_CV.equals(mode) && hasCv()) {

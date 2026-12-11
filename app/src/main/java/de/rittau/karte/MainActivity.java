@@ -41,11 +41,11 @@ public class MainActivity extends Activity implements CardService.Listener {
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private TextView diag;
-    private TextView name, statement, status, chip, hint, nfcSettings, modeContact, modeContactWeb, modeLink, modeInstagram, modeCv, editToggle;
+    private TextView name, statement, status, chip, hint, nfcSettings, modeContact, modeContactWeb, modeLink, modeInstagram, modeCv, modeSkincare, editToggle;
     private LinearLayout meta, editBox;
     private ImageView shape;
     private ScrollView scroll;
-    private EditText fName, fRole, fCompany, fUnit, fEmail, fPhone, fWeb, fCity, fInstagram, fLinkedin, fCv, fContactPage;
+    private EditText fName, fRole, fCompany, fUnit, fEmail, fPhone, fWeb, fCity, fInstagram, fLinkedin, fCv, fContactPage, fSkincare;
     private ObjectAnimator breathing;
 
     private final Runnable backToReady = this::updateNfcState;
@@ -76,6 +76,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         modeLink = findViewById(R.id.modeLink);
         modeInstagram = findViewById(R.id.modeInstagram);
         modeCv = findViewById(R.id.modeCv);
+        modeSkincare = findViewById(R.id.modeSkincare);
         editToggle = findViewById(R.id.editToggle);
         editBox = findViewById(R.id.editBox);
         fName = findViewById(R.id.fName);
@@ -90,6 +91,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         fLinkedin = findViewById(R.id.fLinkedin);
         fCv = findViewById(R.id.fCv);
         fContactPage = findViewById(R.id.fContactPage);
+        fSkincare = findViewById(R.id.fSkincare);
 
         setupLogo();
 
@@ -98,6 +100,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         modeLink.setOnClickListener(v -> setMode(Card.MODE_LINK));
         modeInstagram.setOnClickListener(v -> setMode(Card.MODE_INSTAGRAM));
         modeCv.setOnClickListener(v -> setMode(Card.MODE_CV));
+        modeSkincare.setOnClickListener(v -> setMode(Card.MODE_SKINCARE));
         findViewById(R.id.shareCv).setOnClickListener(v -> shareCv());
         findViewById(R.id.previewContactPage).setOnClickListener(v -> previewContactPage());
         nfcSettings.setOnClickListener(v -> openNfcSettings());
@@ -273,7 +276,9 @@ public class MainActivity extends Activity implements CardService.Listener {
         boolean insta = Card.MODE_INSTAGRAM.equals(card.mode);
         boolean cv = Card.MODE_CV.equals(card.mode);
         boolean contactWeb = Card.MODE_CONTACT_WEB.equals(card.mode);
-        modeContact.setSelected(!link && !insta && !cv && !contactWeb);
+        boolean skin = Card.MODE_SKINCARE.equals(card.mode);
+        modeContact.setSelected(!link && !insta && !cv && !contactWeb && !skin);
+        modeSkincare.setSelected(skin);
         modeContactWeb.setSelected(contactWeb);
         modeLink.setSelected(link);
         modeInstagram.setSelected(insta);
@@ -281,7 +286,11 @@ public class MainActivity extends Activity implements CardService.Listener {
         findViewById(R.id.shareCv).setVisibility(card.hasCv() ? View.VISIBLE : View.GONE);
         findViewById(R.id.previewContactPage).setVisibility(
                 contactWeb && card.hasContactPage() ? View.VISIBLE : View.GONE);
-        if (contactWeb && !card.hasContactPage()) {
+        if (skin && !card.hasSkincare()) {
+            hint.setText("Es ist noch kein Link zu Uschis Skincare eingetragen. Bis dahin geht dein Kontakt als vCard raus – trag ihn unten unter „Deine Daten“ ein.");
+        } else if (skin) {
+            hint.setText("Das andere Handy öffnet Uschis Skincare. Klappt mit iPhone (ab XS) und Android.");
+        } else if (contactWeb && !card.hasContactPage()) {
             hint.setText("Es ist noch keine Kontaktseite eingetragen. Bis dahin geht dein Kontakt als vCard raus – trag sie unten unter „Deine Daten“ ein.");
         } else if (contactWeb) {
             hint.setText("Das andere Handy öffnet deine Kontaktseite mit allem, was unter „Deine Daten“ steht, und kann dich dort mit einem Tipp speichern. Klappt mit iPhone (ab XS) und Android, braucht aber Internet auf dem anderen Handy.");
@@ -439,6 +448,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         fLinkedin.setText(card.linkedin);
         fCv.setText(card.cv);
         fContactPage.setText(card.contactPage);
+        fSkincare.setText(card.skincare);
         editToggle.setVisibility(View.GONE);
         editBox.setVisibility(View.VISIBLE);
         scroll.post(() -> scroll.smoothScrollTo(0, editBox.getTop()));
@@ -475,6 +485,7 @@ public class MainActivity extends Activity implements CardService.Listener {
         card.linkedin = fLinkedin.getText().toString().trim();
         card.cv = fCv.getText().toString().trim();
         card.contactPage = fContactPage.getText().toString().trim();
+        card.skincare = fSkincare.getText().toString().trim();
         card.save(this);
         closeEditor();
         bindCard();

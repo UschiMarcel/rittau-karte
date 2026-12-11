@@ -8,6 +8,7 @@ Dein Handy tut dabei so, als wäre es ein NFC-Tag (NFC Forum Type 4, Host Card E
 |---|---|---|
 | **Kontakt (Android)** (vCard) | „Kontakt speichern“ | nichts Sichtbares |
 | **Kontakt (Website)** | öffnet die Kontaktseite, dort „Kontakt speichern“ | öffnet die Kontaktseite, dort „Kontakt speichern“ (ab iPhone XS) |
+| **Uschis Skincare** | öffnet die Skincare-Seite | öffnet die Skincare-Seite (ab iPhone XS) |
 | **Link** | öffnet die Website | öffnet die Website (ab iPhone XS) |
 
 ## Download

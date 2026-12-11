@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Schalter im usc-Stil: Lavendel mit Ink-Rand, gewählt Ink-Fläche (usc bleibt Neon). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/ink" />
+            <stroke android:width="1dp" android:color="@color/ink" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/ink" />
+            <stroke android:width="1dp" android:color="@color/ink" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/lav" />
+            <stroke android:width="3dp" android:color="@color/lime" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/lav" />
+            <stroke android:width="1dp" android:color="@color/ink" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+</selector>

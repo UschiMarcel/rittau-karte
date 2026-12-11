@@ -11,4 +11,8 @@
     <color name="err">#8A1500</color>
     <color name="err_bg">#FFD9E9</color>
     <color name="ok">#1F5A00</color>
+    <!-- usc-Stil (Uschis Skincare) -->
+    <color name="lav">#C5C3EB</color>
+    <color name="lav_hover">#B8B5E3</color>
+    <color name="neon">#E2F27A</color>
 </resources>
