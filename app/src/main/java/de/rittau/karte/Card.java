@@ -138,6 +138,9 @@ public final class Card {
     public String cvUrl() {
         String c = cv.trim();
         if (!c.matches("(?i)^[a-z][a-z0-9+.-]*:.*")) c = "https://" + c;
+        // Eigene PDF immer frisch laden: Handys und GitHub Pages halten sonst die alte Version im Cache.
+        if (c.toLowerCase().contains("github.io/") && c.toLowerCase().endsWith(".pdf"))
+            c += "?v=" + (System.currentTimeMillis() / 60000L);
         return c;
     }
 
